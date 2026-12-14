@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Flip book</title>
+    <meta name="description" content="Find a GIF for any word.">
+    <link rel="icon" href="icon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&amp;display=swap">
+    <link rel="stylesheet" href="styles.css">
+    <script src="main.js" type="module"></script>
+  </head>
+  <body>
+    <main>
+      <h1>Flip book</h1>
+      <form role="search" novalidate>
+        <label for="word">Find a GIF of</label>
+        <input id="word" type="text" value="cats" autocomplete="off" autocapitalize="none" enterkeyhint="search" aria-describedby="help">
+        <button>Find</button>
+        <p class="help" id="help" role="alert"></p>
+      </form>
+
+      <section class="book" id="book" data-state="finding" aria-label="The GIF">
+        <div class="sheet"></div>
+        <div class="sheet"></div>
+        <div class="sheet"></div>
+        <div class="sheet page">
+          <video id="gif" muted loop playsinline hidden></video>
+          <div class="note" id="note"><h2>Finding cats</h2><p></p></div>
+        </div>
+        <svg class="torn" viewBox="0 0 36 480" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H25L19 22 29 41 17 66 26 92 20 121 31 143 18 170 24 199 15 226 28 250 21 281 30 306 17 333 25 361 19 388 29 414 16 441 24 462 20 480H0z" fill="#fff" stroke="#2a1a1f" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
+        <div class="turning"></div>
+        <div class="turning"></div>
+        <div class="spine"></div>
+        <svg class="thumb" viewBox="0 0 200 170" aria-hidden="true"><path d="M200 60C168 46 140 34 108 26 74 17 42 14 25 30 8 46 18 72 46 80 70 87 88 90 100 104 112 120 118 146 120 170H200z" fill="#8d5436" stroke="#2a1a1f" stroke-width="5" stroke-linejoin="round"/><path d="M30 34C44 22 62 24 78 31 72 46 64 56 52 63 34 62 22 50 30 34z" fill="#e7b99c" stroke="#2a1a1f" stroke-width="4" stroke-linejoin="round"/><path d="M112 52q8 14 6 28M126 56q7 13 5 24" fill="none" stroke="#2a1a1f" stroke-width="4" stroke-linecap="round"/></svg>
+      </section>
+      <p class="unseen" id="news" role="status"></p>
+
+      <div class="under">
+        <button type="button" class="another" id="another">Another one</button>
+        <button type="button" class="hold" id="hold"><span>Pause</span><span data-off>Play</span></button>
+        <a class="powered" id="powered" href="https://giphy.com">Powered by GIPHY</a>
+      </div>
+    </main>
+    <noscript><p>This page needs JavaScript.</p></noscript>
+  </body>
+</html>
