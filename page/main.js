@@ -6,13 +6,20 @@ const SLOWEST = 12_000;
 
 let word;
 let request;
+let opensAt = 0;
 // GIFs never stop by themselves. Anyone who has asked their device for less motion starts with a still one.
 let moving = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+function comeBack() {
+  const minutes = Math.ceil((opensAt - Date.now()) / 60_000);
+  return `Come back in ${minutes} ${minutes === 1 ? "minute" : "minutes"}.`;
+}
 
 const MESSAGES = {
   none: () => [`Nothing for “${word}”`, "Try another word."],
   failed: () => ["GIPHY didn’t answer", "Check your connection, then try again."],
-  limit: ({ minutes }) => ["No more GIFs this hour", `GIPHY gives this page 100 an hour. Come back in ${minutes} ${minutes === 1 ? "minute" : "minutes"}.`],
+  limit: () => ["No more GIFs this hour", comeBack()],
+  ready: () => ["You can search again", "The hour is up."],
 };
 
 function show(state, [title, detail] = []) {
@@ -25,12 +32,38 @@ function show(state, [title, detail] = []) {
     find("news").textContent = `${title}. ${detail}`;
   }
   const another = find("another");
-  another.textContent = state === "failed" || state === "limit" ? "Try again" : "Another one";
-  another.setAttribute("aria-disabled", String(state === "finding" || state === "none"));
+  another.textContent = ["failed", "limit", "ready"].includes(state) ? "Try again" : "Another one";
+  another.setAttribute("aria-disabled", String(["finding", "none", "limit"].includes(state)));
+  find("find").setAttribute("aria-disabled", String(state === "limit"));
+  // A screen reader reads the reason along with the button.
+  for (const button of [another, find("find")]) {
+    if (state === "limit") button.setAttribute("aria-describedby", "note");
+    else button.removeAttribute("aria-describedby");
+  }
   find("hold").setAttribute("aria-disabled", String(state !== "shown"));
   if (state !== "shown") find("powered").href = "https://giphy.com";
   hold();
 }
+
+// Counts the minutes down on the cover, and opens the book again by itself.
+function shut(minutes) {
+  opensAt = Date.now() + minutes * 60_000;
+  show("limit", MESSAGES.limit());
+  const timer = setInterval(() => {
+    if (Date.now() < opensAt) {
+      note.querySelector("p").textContent = comeBack();
+      return;
+    }
+    clearInterval(timer);
+    tellInput();
+    show("ready", MESSAGES.ready());
+  }, 1000);
+}
+
+const isShut = () => book.dataset.state === "limit";
+const notYet = () => {
+  help.textContent = `Not yet. ${comeBack()}`;
+};
 
 function hold() {
   const shown = book.dataset.state === "shown";
@@ -62,7 +95,7 @@ async function getGif() {
   request = mine;
   const { signal } = mine;
   const tooSlow = setTimeout(() => mine.abort(), SLOWEST);
-  show("finding", [`Finding ${word}`, ""]);
+  show("finding", [`Finding “${word}”`, ""]);
 
   try {
     // fetch only rejects when nothing came back. A 404 or 429 is still an answer, so it is checked by hand.
@@ -70,8 +103,9 @@ async function getGif() {
     const answer = await response.json();
     if (!response.ok) {
       if (request !== mine) return;
-      const problem = Object.hasOwn(MESSAGES, answer.problem) ? answer.problem : "failed";
-      show(problem, MESSAGES[problem](answer));
+      const problem = ["none", "limit"].includes(answer.problem) ? answer.problem : "failed";
+      if (problem === "limit") shut(answer.minutes);
+      else show(problem, MESSAGES[problem]());
       return;
     }
     await load(answer, signal);
@@ -93,6 +127,10 @@ function tellInput(problem = "") {
 
 document.querySelector("form").addEventListener("submit", (event) => {
   event.preventDefault();
+  if (isShut()) {
+    notYet();
+    return;
+  }
   const { word: next, problem } = checkWord(input.value);
   tellInput(problem);
   if (problem) {
@@ -105,7 +143,8 @@ document.querySelector("form").addEventListener("submit", (event) => {
 input.addEventListener("input", () => tellInput());
 
 find("another").addEventListener("click", ({ currentTarget }) => {
-  if (currentTarget.getAttribute("aria-disabled") !== "true") getGif();
+  if (isShut()) notYet();
+  else if (currentTarget.getAttribute("aria-disabled") !== "true") getGif();
 });
 find("hold").addEventListener("click", ({ currentTarget }) => {
   if (currentTarget.getAttribute("aria-disabled") === "true") return;

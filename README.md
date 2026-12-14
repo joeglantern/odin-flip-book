@@ -18,10 +18,10 @@ It needs Node 22 and a free key from the [GIPHY developer dashboard](https://dev
 The lesson puts the key in the page, and says this is only fine for practice: anyone who opens the page can read the key in its requests. Here the key stays in a file outside the project. A small server reads it, asks GIPHY, and hands the page four things: a description, a link, a video and a still picture.
 
 - It listens on 127.0.0.1 only, so no other computer can reach it, and it turns away requests from other websites.
-- It accepts one search word or phrase of up to 50 letters, and checks it again even though the page did.
+- It accepts one search word or phrase of up to 50 characters, and checks it again even though the page did.
 - It asks for rating G, GIPHY's safest, and refuses anything rated higher.
 - GIPHY's errors can contain the full address, key included. The page only ever hears "none", "limit" or "failed".
-- It stops at 100 calls an hour, which is what a free key allows.
+- It stops at 100 calls an hour, which is what a free key allows. The page says when to come back, and opens again by itself.
 
 It uses GIPHY's Random endpoint, as the lesson does. GIPHY asks for Search and Trending to be called straight from the browser, so those two would not suit this design.
 

@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import http from "node:http";
 import { after, before, test } from "node:test";
+import { checkWord } from "./page/word.js";
 import { makeServer } from "./server.js";
 
 let server;
@@ -41,6 +42,11 @@ test("serves only the page's own files", async () => {
   for (const path of ["/server.js", "/../server.js", "/%2e%2e/server.js", "/..%5cserver.js", "/package.json", "/.gitignore", "/__proto__"]) {
     assert.equal((await get(path)).status, 404, path);
   }
+});
+
+test("counts characters, spaces included, and says so", () => {
+  assert.deepEqual(checkWord("a ".repeat(30)), { problem: "That is 59 characters. The most is 50." });
+  assert.equal(checkWord("\u00e9".repeat(50)).problem, undefined);
 });
 
 test("asks for the trimmed word", async () => {

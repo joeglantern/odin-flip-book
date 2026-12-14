@@ -54,17 +54,22 @@ main {
   padding: 1.5rem 0 2rem;
 }
 
-h1,
+h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
 label {
-  font-size: 1.0625rem;
   font-weight: 700;
 }
 
 form {
   display: grid;
   grid-template-columns: 1fr auto;
-  gap: 0.25rem 0.5rem;
-  margin: 0.75rem 0 1.5rem;
+  gap: 0.375rem 1rem;
+  margin: 1rem 0 1.5rem;
 }
 
 label,
@@ -91,6 +96,7 @@ input[aria-invalid="true"] {
 }
 
 .help {
+  margin-top: 0.375rem;
   color: var(--wrong);
   font-weight: 700;
 }
@@ -105,8 +111,8 @@ button {
   cursor: pointer;
 }
 
-form button,
-.another {
+form button:not([aria-disabled="true"]),
+.another:not([aria-disabled="true"]) {
   color: #ffffff;
   background: var(--cloth);
 }
@@ -177,7 +183,7 @@ form button,
 
 video {
   position: absolute;
-  inset: 0.75rem 0.75rem 2.75rem 3.25rem;
+  inset: 1.75rem 0.75rem 1.75rem 3.25rem;
   width: calc(100% - 4rem);
   height: calc(100% - 3.5rem);
   object-fit: contain;
@@ -185,7 +191,6 @@ video {
 
 .note {
   place-self: center start;
-  max-width: 30rem;
   padding: 1rem 1.5rem 1rem 4.25rem;
 }
 
@@ -257,9 +262,10 @@ video {
 .thumb {
   display: none;
   position: absolute;
-  right: -1.5rem;
-  bottom: -2rem;
-  width: 5.5rem;
+  right: -5.5rem;
+  bottom: -2.25rem;
+  width: 9.5rem;
+  height: 3.75rem;
 }
 
 [data-state="shown"].held .thumb {
@@ -309,20 +315,29 @@ button[aria-disabled="true"] {
   }
 }
 
+/* No room for the whole sleeve: the arm comes in from the edge of the screen. */
+@media (max-width: 60rem) {
+  .thumb {
+    right: -2rem;
+    bottom: -2.125rem;
+    width: 4.75rem;
+    height: 3rem;
+  }
+}
+
 @media (max-width: 40rem) {
+  h1 {
+    font-size: 1.75rem;
+  }
+
   .spine {
     width: 1.75rem;
   }
 
   video {
-    inset: 0.5rem 0.5rem 1.375rem 2.25rem;
+    inset: 1rem 0.5rem 1rem 2.25rem;
     width: calc(100% - 2.75rem);
-    height: calc(100% - 1.875rem);
-  }
-
-  .thumb {
-    bottom: -1.75rem;
-    width: 3.5rem;
+    height: calc(100% - 2rem);
   }
 
   .note {

@@ -18,7 +18,7 @@
       <form role="search" novalidate>
         <label for="word">Find a GIF of</label>
         <input id="word" type="text" value="cats" autocomplete="off" autocapitalize="none" enterkeyhint="search" aria-describedby="help">
-        <button>Find</button>
+        <button id="find">Find</button>
         <p class="help" id="help" role="alert"></p>
       </form>
 
@@ -28,13 +28,13 @@
         <div class="sheet"></div>
         <div class="sheet page">
           <video id="gif" muted loop playsinline hidden></video>
-          <div class="note" id="note"><h2>Finding cats</h2><p></p></div>
+          <div class="note" id="note"><h2>Finding “cats”</h2><p></p></div>
         </div>
         <svg class="torn" viewBox="0 0 36 480" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H25L19 22 29 41 17 66 26 92 20 121 31 143 18 170 24 199 15 226 28 250 21 281 30 306 17 333 25 361 19 388 29 414 16 441 24 462 20 480H0z" fill="#fff" stroke="#2a1a1f" stroke-width="2" vector-effect="non-scaling-stroke"/></svg>
         <div class="turning"></div>
         <div class="turning"></div>
         <div class="spine"></div>
-        <svg class="thumb" viewBox="0 0 200 170" aria-hidden="true"><path d="M200 60C168 46 140 34 108 26 74 17 42 14 25 30 8 46 18 72 46 80 70 87 88 90 100 104 112 120 118 146 120 170H200z" fill="#8d5436" stroke="#2a1a1f" stroke-width="5" stroke-linejoin="round"/><path d="M30 34C44 22 62 24 78 31 72 46 64 56 52 63 34 62 22 50 30 34z" fill="#e7b99c" stroke="#2a1a1f" stroke-width="4" stroke-linejoin="round"/><path d="M112 52q8 14 6 28M126 56q7 13 5 24" fill="none" stroke="#2a1a1f" stroke-width="4" stroke-linecap="round"/></svg>
+        <svg class="thumb" viewBox="0 0 380 150" preserveAspectRatio="xMinYMid slice" aria-hidden="true"><path d="M150 18C112 10 62 10 34 22 8 34 8 62 36 72 66 82 98 80 116 92 128 112 140 132 168 138H232V20z" fill="#8d5436" stroke="#2a1a1f" stroke-width="6" stroke-linejoin="round"/><path d="M28 30C46 20 66 22 82 28 78 44 66 54 50 58 32 56 22 46 28 30z" fill="#e7b99c" stroke="#2a1a1f" stroke-width="5" stroke-linejoin="round"/><path d="M122 40q8 14 4 28M140 38q8 14 5 27" fill="none" stroke="#2a1a1f" stroke-width="5" stroke-linecap="round"/><path d="M262 18H358Q374 18 374 34V128Q374 144 358 144H262z" fill="#f2b632" stroke="#2a1a1f" stroke-width="6" stroke-linejoin="round"/><path d="M226 10H258Q268 10 268 20V138Q268 148 258 148H226Q216 148 216 138V20Q216 10 226 10z" fill="#fff" stroke="#2a1a1f" stroke-width="6" stroke-linejoin="round" transform="translate(0 -1)"/></svg>
       </section>
       <p class="unseen" id="news" role="status"></p>
 
