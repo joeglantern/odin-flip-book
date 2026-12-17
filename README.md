@@ -4,6 +4,8 @@ Type a word and get a GIF for it. A GIF is a few pictures flicked past again and
 
 Made for The Odin Project's lesson on working with APIs.
 
+Live: https://odin-flip-book.pages-hold.workers.dev
+
 ## Run
 
 It needs Node 22 and a free key from the [GIPHY developer dashboard](https://developers.giphy.com/dashboard/). Nothing has to be installed.
@@ -12,6 +14,10 @@ It needs Node 22 and a free key from the [GIPHY developer dashboard](https://dev
 2. Run `npm start` and open http://127.0.0.1:8020.
 
 `npm test` uses made-up answers, so it needs no key and spends no calls.
+
+## Online
+
+The live copy runs as a Cloudflare Worker (`worker.js`). The page is served as static files, `/gif` runs on the Worker, and the key is a Worker secret called `GIPHY_KEY`, so it never reaches the browser. Deploy with `npx wrangler deploy`, and set the key once with `npx wrangler secret put GIPHY_KEY`.
 
 ## Why there is a server
 
